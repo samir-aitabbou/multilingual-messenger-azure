@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multilingual Messenger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232563eb'/><path d='M8 10h10M13 8v2M10 10c0 4 3 7 7 8M16 10c-1 4-4 7-8 8M17 24l4-9 4 9M18.5 21h5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+  <!-- ── Join ─────────────────────────────────────────── -->
+  <section id="join" class="join">
+    <form class="join-card" id="join-form" autocomplete="off">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 10h10M13 8v2M10 10c0 4 3 7 7 8M16 10c-1 4-4 7-8 8M17 24l4-9 4 9M18.5 21h5"/></svg></span>
+        <span>Multilingual Messenger</span>
+      </div>
+      <h1>Talk to anyone,<br>each in your own language.</h1>
+      <p class="lead">Type or record a voice message. Everyone receives it translated into their language, as text or read aloud.</p>
+
+      <label>Display name<input id="j-name" required maxlength="32" placeholder="e.g. Samir"></label>
+      <label>Your language<select id="j-lang"></select></label>
+      <label>Room<input id="j-room" required pattern="[a-z0-9][a-z0-9\-]{1,31}" placeholder="team-demo"></label>
+      <div>
+        <div class="seg-label" id="j-mode-label">Receive messages as</div>
+        <div class="seg" role="radiogroup" aria-labelledby="j-mode-label">
+          <label><input type="radio" name="j-mode" value="text" checked><span>Text</span></label>
+          <label><input type="radio" name="j-mode" value="voice"><span>Text + voice (read aloud)</span></label>
+        </div>
+      </div>
+      <button class="btn primary wide" type="submit">Join the conversation</button>
+      <p class="error" id="join-error" hidden></p>
+      <p class="powered">Azure Translator · Azure Speech · Microsoft Entra ID</p>
+    </form>
+  </section>
+
+  <!-- ── App ──────────────────────────────────────────── -->
+  <section id="app" class="app" hidden>
+    <aside class="side">
+      <div class="brand small">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 10h10M13 8v2M10 10c0 4 3 7 7 8M16 10c-1 4-4 7-8 8M17 24l4-9 4 9M18.5 21h5"/></svg></span>
+        <span>Multilingual Messenger</span>
+      </div>
+
+      <div class="block">
+        <div class="label">Room</div>
+        <div class="room-row"><span class="room-name" id="room-name"></span>
+          <button class="chip-btn" id="copy-link" title="Copy invite link">Copy invite</button></div>
+      </div>
+
+      <div class="block grow">
+        <div class="label">Participants <span class="count" id="member-count">0</span></div>
+        <ul class="members" id="members"></ul>
+      </div>
+
+      <div class="block">
+        <div class="label">My settings</div>
+        <label class="field">Language<select id="me-lang"></select></label>
+        <div class="seg small" role="radiogroup" aria-label="Receive as">
+          <label><input type="radio" name="me-mode" value="text"><span>Text</span></label>
+          <label><input type="radio" name="me-mode" value="voice"><span>Text + voice</span></label>
+        </div>
+      </div>
+
+      <div class="infra" id="infra"></div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <div class="top-title" id="top-title">Room</div>
+          <div class="top-sub" id="top-langs">—</div>
+        </div>
+        <div class="status" id="status"><i></i><span>connecting</span></div>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <footer class="composer">
+        <div class="error-bar" id="error-bar" hidden></div>
+        <div class="recbar" id="recbar" hidden>
+          <span class="rec-dot"></span><span class="rec-time" id="rec-time">0:00</span>
+          <div class="rec-wave" id="rec-wave"></div>
+          <button class="btn ghost" id="rec-cancel" type="button">Cancel</button>
+          <button class="btn primary" id="rec-send" type="button">Send voice message</button>
+        </div>
+        <form class="compose-row" id="compose">
+          <button class="icon-btn mic" id="mic" type="button" title="Record a voice message" aria-label="Record a voice message">
+            <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+          </button>
+          <textarea id="text" rows="1" maxlength="2000" placeholder="Message in any language…"></textarea>
+          <button class="icon-btn send" type="submit" title="Send" aria-label="Send">
+            <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7-7-1Z"/></svg>
+          </button>
+        </form>
+      </footer>
+    </main>
+  </section>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

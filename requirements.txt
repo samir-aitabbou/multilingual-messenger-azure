@@ -1,0 +1,7 @@
+azure-ai-translation-text==1.0.1
+azure-cognitiveservices-speech==1.48.2
+azure-identity>=1.19
+aiohttp>=3.9
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-dotenv>=1.0
